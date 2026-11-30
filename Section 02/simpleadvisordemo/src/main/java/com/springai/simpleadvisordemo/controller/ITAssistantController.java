@@ -19,9 +19,9 @@ public class ITAssistantController {
     private final ITAssistantService itAssistantService;
 
     @GetMapping("/ask")
-    public ResponseEntity<Flux<String>> ask(@RequestParam String question) {
+    public ResponseEntity<String> ask(@RequestParam String question) {
         log.trace("ITAssistantController::ask() execution started...");
-        Flux<String> response = itAssistantService.ask(question);
+        String response = itAssistantService.ask(question);
         log.trace("ITAssistantController::ask() execution started...");
 
         return ResponseEntity.ok(response);

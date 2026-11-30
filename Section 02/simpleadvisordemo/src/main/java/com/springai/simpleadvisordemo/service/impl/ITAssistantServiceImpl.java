@@ -16,11 +16,11 @@ public class ITAssistantServiceImpl implements ITAssistantService {
     private final ChatClient chatClient;
 
     @Override
-    public Flux<String> ask(String question) {
+    public String ask(String question) {
         return chatClient
                 .prompt()
-                .advisors(new SimpleLoggerAdvisor())
-                .stream()
+                .user(question)
+                .call()
                 .content();
     }
 }
